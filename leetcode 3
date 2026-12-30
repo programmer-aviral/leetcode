@@ -1,0 +1,29 @@
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string, int> counts;
+        counts.reserve(arr.size());
+        
+        // First pass: count occurrences of each string
+        for (const string& s : arr) {
+            counts[s]++;
+        }
+        
+        // Second pass: find the kth string with a frequency of 1
+        for (const string& s : arr) {
+            if (counts[s] == 1) {
+                if (--k == 0) {
+                    return s;
+                }
+            }
+        }
+        
+        return "";
+    }
+};
